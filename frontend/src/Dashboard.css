@@ -1,0 +1,44 @@
+/* Dashboard styles, separate from the login page */
+.dashboard { background: #f1f5f9; color: #182230; }
+.dashboard .sidebar { background: linear-gradient(160deg,#101d35,#173763); }
+.dashboard-nav { display: grid; gap: 4px; }
+.dashboard .nav { width: 100%; border: 0; background: transparent; text-align: left; transition: background .2s; }
+.dashboard .nav:hover { background: #ffffff16; }
+.dashboard .nav.active { background: #2563eb; color: white; }
+.dashboard .topbar { position: sticky; top: 0; z-index: 2; }
+.dashboard .primary { background: #2563eb; }
+.dashboard .primary:hover { background: #1d4ed8; }
+.dashboard .dashboard-banner { background: linear-gradient(120deg,#142c52,#2563eb); color: white; padding: 32px; border-radius: 16px; min-height: 155px; }
+.dashboard-banner h1 { font-size: clamp(22px,3vw,32px); }
+.dashboard-banner .muted { color: #dbeafe; font-size: 14px; }
+.dashboard .stat { text-align: left; color: inherit; width: 100%; transition: transform .2s,box-shadow .2s; }
+.dashboard .stat:hover { transform: translateY(-3px); box-shadow: 0 8px 20px #183a6518; }
+.dashboard-quick { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; margin-bottom: 24px; }
+.dashboard-quick button,.recent-row { display: flex; align-items: center; gap: 14px; background: white; color: inherit; border: 1px solid #e2e8f0; padding: 20px; text-align: left; border-radius: 12px; }
+.dashboard-quick button:hover,.recent-row:hover { background: #eff6ff; }
+.dashboard-quick svg { color: #2563eb; flex-shrink: 0; }
+.dashboard-quick span,.recent-row > span:first-of-type { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.dashboard-quick small { display: block; color: #64748b; margin-top: 5px; }
+.recent-row { width: 100%; border: 0; border-top: 1px solid #e2e8f0; border-radius: 0; }
+.dashboard-no-tickets { padding: 20px; color: #64748b; }
+.dashboard .ticket:hover { background: #f8fafc; }
+.dashboard .status.assigned { background: #e0f2fe; color: #0369a1; }
+.dashboard .status.escalated { background: #fee2e2; color: #b91c1c; }
+.dashboard .status.open { background: #fff1df; color: #9a530b; }
+.dashboard button:focus-visible { outline: 2px solid #60a5fa; outline-offset: 3px; }
+.dashboard-dark { background: #111827; color: #e5e7eb; color-scheme: dark; }
+.dashboard-dark .topbar,.dashboard-dark .panel,.dashboard-dark .stat,.dashboard-dark .secondary,.dashboard-dark .modal,.dashboard-dark .dashboard-quick button,.dashboard-dark .recent-row { background: #1e293b; color: #e5e7eb; border-color: #334155; }
+.dashboard-dark .muted,.dashboard-dark .stat span,.dashboard-dark .ticket-info>p,.dashboard-dark .meta,.dashboard-dark .dashboard-quick small,.dashboard-dark .empty h3,.dashboard-dark .user-pill,.dashboard-dark .modal label { color: #cbd5e1; }
+.dashboard-dark .search,.dashboard-dark input,.dashboard-dark textarea,.dashboard-dark select,.dashboard-dark .ai-response,.dashboard-dark .count { background: #111827; color: #e5e7eb; border-color: #475569; }
+.dashboard-dark .ai-response h4,.dashboard-dark .ai-response strong { color: #93c5fd; }
+.dashboard-dark .ticket { border-color: #334155; }
+.dashboard-dark .ticket:hover,.dashboard-dark .recent-row:hover,.dashboard-dark .dashboard-quick button:hover { background: #263750; }
+.dashboard .modal { max-height: 90vh; overflow-y: auto; }
+@media(max-width:650px) {
+  .dashboard .sidebar { flex-wrap: wrap; gap: 12px; }
+  .dashboard-nav { display: flex; order: 3; width: 100%; overflow-x: auto; }
+  .dashboard .nav { display: flex; width: auto; white-space: nowrap; margin: 0; }
+  .dashboard .dashboard-banner { padding: 20px; flex-wrap: wrap; }
+  .dashboard-quick { grid-template-columns: 1fr; }
+  .dashboard .topbar { position: static; flex-wrap: wrap; }
+}
