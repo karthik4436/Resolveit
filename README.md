@@ -1,4 +1,4 @@
-# ResolveIT 2.0
+# ResolveIT
 Existing React design and Spring Boot application extended with technician and admin workflows, assignment, manual escalation, AI API integration and Flyway.
 
 ## Run on Windows / Docker Desktop
