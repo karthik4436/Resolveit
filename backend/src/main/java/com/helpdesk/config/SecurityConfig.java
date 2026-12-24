@@ -1,4 +1,3 @@
-
 package com.helpdesk.config;
 
 import java.util.List;
@@ -27,73 +26,103 @@ import com.helpdesk.security.RestAuthenticationEntryPoint;
 @Configuration
 public class SecurityConfig {
 
-  @Bean
-  PasswordEncoder passwordEncoder() {
-    return new BCryptPasswordEncoder();
-  }
+    @Bean
+    PasswordEncoder passwordEncoder() {
+        return new BCryptPasswordEncoder();
+    }
 
-  @Bean
-  FilterRegistrationBean<JwtAuthFilter> jwtFilterRegistration(
-      JwtAuthFilter filter) {
+    @Bean
+    FilterRegistrationBean<JwtAuthFilter> jwtFilterRegistration(
+            JwtAuthFilter filter) {
 
-    FilterRegistrationBean<JwtAuthFilter> registration =
-        new FilterRegistrationBean<>(filter);
+        FilterRegistrationBean<JwtAuthFilter> registration =
+                new FilterRegistrationBean<>(filter);
 
-    registration.setEnabled(false);
-    return registration;
-  }
+        registration.setEnabled(false);
+        return registration;
+    }
 
-  @Bean
-  SecurityFilterChain filterChain(
-      HttpSecurity http,
-      JwtAuthFilter jwt,
-      RestAuthenticationEntryPoint entryPoint,
-      RestAccessDeniedHandler accessDeniedHandler,
-      @Qualifier("corsConfigurationSource")
-      CorsConfigurationSource corsSource)
-      throws Exception {
+    @Bean
+    SecurityFilterChain filterChain(
+            HttpSecurity http,
+            JwtAuthFilter jwt,
+            RestAuthenticationEntryPoint entryPoint,
+            RestAccessDeniedHandler accessDeniedHandler,
+            @Qualifier("corsConfigurationSource")
+            CorsConfigurationSource corsSource)
+            throws Exception {
 
-    return http
-        .csrf(AbstractHttpConfigurer::disable)
-        .cors(c -> c.configurationSource(corsSource))
-        .httpBasic(AbstractHttpConfigurer::disable)
-        .formLogin(AbstractHttpConfigurer::disable)
-        .sessionManagement(s -> s.sessionCreationPolicy(
-            SessionCreationPolicy.STATELESS))
-        .exceptionHandling(e -> e
-            .authenticationEntryPoint(entryPoint)
-            .accessDeniedHandler(accessDeniedHandler))
-        .authorizeHttpRequests(a -> a
-            .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
-            .requestMatchers(HttpMethod.POST,
-                "/api/auth/register",
-                "/api/auth/login").permitAll()
-            .requestMatchers("/api/admin/**").hasRole("ADMIN")
-            .requestMatchers("/api/technician/**").hasRole("TECHNICIAN")
-            .anyRequest().authenticated())
-        .addFilterBefore(jwt, UsernamePasswordAuthenticationFilter.class)
-        .build();
-  }
+        return http
+                .csrf(AbstractHttpConfigurer::disable)
+                .cors(c -> c.configurationSource(corsSource))
+                .httpBasic(AbstractHttpConfigurer::disable)
+                .formLogin(AbstractHttpConfigurer::disable)
 
-  @Bean
-  CorsConfigurationSource corsConfigurationSource(
-      @Value("${app.cors.allowed-origins}") String[] origins) {
+                .sessionManagement(s -> s.sessionCreationPolicy(
+                        SessionCreationPolicy.STATELESS))
 
-    CorsConfiguration c = new CorsConfiguration();
+                .exceptionHandling(e -> e
+                        .authenticationEntryPoint(entryPoint)
+                        .accessDeniedHandler(accessDeniedHandler))
 
-    c.setAllowedOrigins(List.of(origins));
-    c.setAllowedMethods(List.of(
-        "GET", "POST", "PUT", "DELETE", "OPTIONS"));
-    c.setAllowedHeaders(List.of(
-        "Authorization", "Content-Type", "Accept"));
-    c.setAllowCredentials(false);
-    c.setMaxAge(3600L);
+                .authorizeHttpRequests(a -> a
 
-    UrlBasedCorsConfigurationSource source =
-        new UrlBasedCorsConfigurationSource();
+                        // Allow React frontend
+                        .requestMatchers(HttpMethod.GET,
+                                "/",
+                                "/index.html",
+                                "/assets/**",
+                                "/favicon.ico",
+                                "/vite.svg").permitAll()
 
-    source.registerCorsConfiguration("/**", c);
+                        // Allow CORS preflight requests
+                        .requestMatchers(HttpMethod.OPTIONS,
+                                "/**").permitAll()
 
-    return source;
-  }
+                        // Public authentication endpoints
+                        .requestMatchers(HttpMethod.POST,
+                                "/api/auth/register",
+                                "/api/auth/login").permitAll()
+
+                        // Role-based authorization
+                        .requestMatchers("/api/admin/**")
+                                .hasRole("ADMIN")
+
+                        .requestMatchers("/api/technician/**")
+                                .hasRole("TECHNICIAN")
+
+                        // Protect remaining endpoints
+                        .anyRequest().authenticated())
+
+                // Enable JWT authentication
+                .addFilterBefore(jwt,
+                        UsernamePasswordAuthenticationFilter.class)
+
+                .build();
+    }
+
+    @Bean
+    CorsConfigurationSource corsConfigurationSource(
+            @Value("${app.cors.allowed-origins}") String[] origins) {
+
+        CorsConfiguration c = new CorsConfiguration();
+
+        c.setAllowedOrigins(List.of(origins));
+
+        c.setAllowedMethods(List.of(
+                "GET", "POST", "PUT", "DELETE", "OPTIONS"));
+
+        c.setAllowedHeaders(List.of(
+                "Authorization", "Content-Type", "Accept"));
+
+        c.setAllowCredentials(false);
+        c.setMaxAge(3600L);
+
+        UrlBasedCorsConfigurationSource source =
+                new UrlBasedCorsConfigurationSource();
+
+        source.registerCorsConfiguration("/**", c);
+
+        return source;
+    }
 }
