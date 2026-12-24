@@ -20,6 +20,7 @@
     <properties>
         <java.version>21</java.version>
         <spring-ai.version>1.0.3</spring-ai.version>
+        <testcontainers.version>1.21.4</testcontainers.version>
     </properties>
 
     <!-- Spring AI Dependency Management -->
